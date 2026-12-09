@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our services – PandWContractorLimited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="logo.jpg" alt="PandWContractorLimited logo"><span>PandWContractorLimited</span></a>
+<nav><a href="index.html">Home</a><a href="services.html" class="on">Services</a><a href="book.html">Book</a><a href="contact.html">Contact</a></nav>
+<a class="btn" href="book.html">Book now</a>
+</div></header>
+<main>
+<div class="ph grid-bg"><div class="wrap"><h1>Our <span>services</span></h1><p>Tap a service to see what it covers, then book it.</p></div></div><section><div class="wrap"><div class="grid" id="grid"></div></div></section>
+<dialog id="dlg" aria-labelledby="dt"><div id="di"></div><h3 id="dt"></h3><p id="dd"></p><ul id="dl"></ul>
+<p>Not sure what you need? Tell us in the booking form and we will advise.</p>
+<div class="cta"><button class="btn" id="db" type="button">Book this service</button><button class="btn ghost" id="dx" type="button">Close</button></div></dialog>
+</main>
+<footer><div class="wrap"><div><b>PandWContractorLimited</b>Strive to create the best.</div><nav><a href="index.html">Home</a><a href="services.html">Services</a><a href="book.html">Book</a><a href="contact.html">Contact</a></nav></div></footer>
+<script src="app.js"></script>
+<script>
+(function(){
+var SV=[
+["Tiling","Floors, walls and splashbacks","Floors, walls and splashbacks fitted neatly in the tile of your choice.",["Kitchen and bathroom walls and floors","Splashbacks and feature walls","Surface preparation before tiling","Grouting and finishing"],"M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"],
+["Full Renovations","Whole-home projects, start to finish","Whole-home projects handled by one team from start to finish.",["Strip-out and preparation","Plastering, tiling and decorating","Kitchen and bathroom refits","One point of contact throughout"],"M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"],
+["Kitchens","Fitted units, worktops and finishing","Fitted units, worktops and finishing to give you a kitchen you will enjoy using.",["Fitting of units and worktops","Tiling and splashbacks","Plastering and decorating","Finishing touches"],"M4 9h16v11H4zM4 9l2-5h12l2 5M8 14h8"],
+["Drive Ways","Solid, tidy and built to last","Solid, tidy driveways built to last.",["Ground preparation and levelling","Concrete and paved finishes","Edging and neat finishing","Clearing the site when done"],"M8 3L4 21M16 3l4 18M12 4v3M12 10v4M12 17v3"],
+["Bathrooms","Complete, considered refits","Complete, considered bathroom refits.",["Removal of the old suite","Wall and floor tiling","Plastering and decorating","Finishing and tidy-up"],"M3 12h18v3a5 5 0 01-5 5H8a5 5 0 01-5-5zM6 12V6a2 2 0 014 0M5 20l-1 2M19 20l1 2"],
+["Plastering","Smooth walls and ceilings","Smooth walls and ceilings ready for decorating.",["New plastering of walls and ceilings","Skimming over existing surfaces","Patch repairs","Ready to paint"],"M4 20l9-9M13 11l5-5 3 3-5 5zM3 21l2-4 2 2z"],
+["Decorating","Crisp lines, lasting finish","Crisp lines and a lasting finish, inside the home.",["Painting walls, ceilings and woodwork","Surface preparation and filling","Clean, sharp edges","Protecting your floors and furniture"],"M4 4h13v5H4zM17 6.5h3v6H11v3M9.5 15.5h3v6h-3z"],
+["Concrete Repairs","Cracks, steps and slabs made good","Cracks, steps and slabs made good.",["Repair of cracks and damaged areas","Steps and paths","Slabs and hard standing","Levelled, tidy finish"],"M3 5h18v14H3zM3 12h18M9 5v7M15 12v7"]];
+var $=function(i){return document.getElementById(i)},dlg=$("dlg"),cur;
+var icon=function(p){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'};
+$("grid").innerHTML=SV.map(function(s,i){return '<button type="button" class="card rv" data-i="'+i+'" style="transition-delay:'+(i%2)*80+'ms"><span class="n">0'+(i+1)+'</span>'+icon(s[4])+'<span class="t">'+s[0]+'</span><span class="d">'+s[1]+'</span><span class="go">See details &rarr;</span></button>'}).join('');
+window.reveal();
+$("grid").addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;cur=SV[c.dataset.i];
+$("di").innerHTML=icon(cur[4]);$("dt").textContent=cur[0];$("dd").textContent=cur[2];
+$("dl").innerHTML=cur[3].map(function(t){return "<li>"+t+"</li>"}).join("");
+$("db").textContent="Book "+cur[0];dlg.showModal()});
+$("dx").addEventListener("click",function(){dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+$("db").addEventListener("click",function(){location.href="book.html?service="+encodeURIComponent(cur[0])});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book your job – PandWContractorLimited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="logo.jpg" alt="PandWContractorLimited logo"><span>PandWContractorLimited</span></a>
+<nav><a href="index.html">Home</a><a href="services.html">Services</a><a href="book.html" class="on">Book</a><a href="contact.html">Contact</a></nav>
+<a class="btn" href="book.html">Book now</a>
+</div></header>
+<main>
+<div class="ph grid-bg"><div class="wrap"><h1>Book your <span>visit</span></h1><p>Choose your work, pick a day and we will confirm the details with you.</p></div></div><section><div class="wrap bk">
+<div class="side"><span class="tag">How it works</span><h2>Three <span>steps</span></h2>
+<ol><li>Choose one service or several.</li><li>Tell us the day and time that suits you.</li><li>Send it to us. We get in touch to confirm.</li></ol>
+<a href="tel:07360648795">07360 648795</a></div>
+<div class="panel"><p class="lead" id="lead" style="margin:0 0 26px">A short chime plays when your booking is ready to send.</p>
+<form id="f" novalidate>
+<fieldset><legend>1. What do you need?</legend><div class="chips" id="svc"></div></fieldset>
+<fieldset><legend>2. When suits you?</legend>
+<div class="two"><label class="f">Date<input type="date" id="d"></label>
+<div class="f">Time of day<div class="chips" id="t"></div></div></div></fieldset>
+<fieldset><legend>3. Your details</legend>
+<div class="two"><label class="f">Full name<input type="text" id="n" autocomplete="name"></label>
+<label class="f">Phone<input type="tel" id="p" autocomplete="tel"></label></div>
+<div class="two"><label class="f">Email (optional)<input type="email" id="e" autocomplete="email"></label>
+<label class="f">Postcode<input type="text" id="z" autocomplete="postal-code"></label></div>
+<label class="f">About the job<textarea id="m" rows="3" placeholder="Room size, what needs doing, anything we should know"></textarea></label></fieldset>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit">Review my booking</button></form>
+<div class="done" id="done"><div class="ring">&#10003;</div><h3>Almost booked</h3>
+<div class="sum" id="sum"></div>
+<div class="cta"><a class="btn" id="mail" href="#">Send by email</a><a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Send by WhatsApp</a></div>
+<a class="back" href="book.html" id="back">Edit my booking</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div><b>PandWContractorLimited</b>Strive to create the best.</div><nav><a href="index.html">Home</a><a href="services.html">Services</a><a href="book.html">Book</a><a href="contact.html">Contact</a></nav></div></footer>
+<script src="app.js"></script>
+<script>
+(function(){
+var S=["Tiling","Kitchens","Bathrooms","Decorating","Full Renovations","Drive Ways","Plastering","Concrete Repairs"],T=["Morning","Afternoon","Evening"];
+var $=function(i){return document.getElementById(i)};
+function chips(box,items,type,name){box.innerHTML=items.map(function(x,i){var id=name+i;return '<span><input type="'+type+'" name="'+name+'" id="'+id+'" value="'+x+'"><label for="'+id+'">'+x+'</label></span>'}).join('')}
+chips($("svc"),S,"checkbox","s");chips($("t"),T,"radio","t");
+var want=new URLSearchParams(location.search).getAll("service").filter(function(x){return S.indexOf(x)>-1});
+want.forEach(function(w){var i=document.querySelector('input[name="s"][value="'+w+'"]');if(i)i.checked=true});
+if(want.length)$("lead").textContent="You are booking: "+want.join(", ")+". Pick a day and add your details, or tick more services.";
+var d=$("d"),now=new Date();now.setDate(now.getDate()+1);d.min=now.toISOString().slice(0,10);
+function val(n){return Array.prototype.map.call(document.querySelectorAll('input[name="'+n+'"]:checked'),function(x){return x.value})}
+$("f").addEventListener("submit",function(ev){ev.preventDefault();
+var s=val("s"),t=val("t")[0],er=$("err");
+if(!s.length){er.textContent="Choose at least one service.";return}
+if(!d.value){er.textContent="Pick a date for your visit.";d.focus();return}
+if(!t){er.textContent="Choose a time of day.";return}
+if(!$("n").value.trim()){er.textContent="Enter your name.";$("n").focus();return}
+if($("p").value.replace(/\D/g,"").length<7){er.textContent="Enter a phone number we can call.";$("p").focus();return}
+er.textContent="";
+var dt=new Date(d.value+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+var lines=["Services: "+s.join(", "),"Date: "+dt+" ("+t+")","Name: "+$("n").value.trim(),"Phone: "+$("p").value.trim()];
+if($("e").value.trim())lines.push("Email: "+$("e").value.trim());
+if($("z").value.trim())lines.push("Postcode: "+$("z").value.trim());
+if($("m").value.trim())lines.push("Notes: "+$("m").value.trim());
+var el=[];lines.forEach(function(l){var i=l.indexOf(":"),b=document.createElement("b");b.textContent=l.slice(0,i+1);el.push(b,document.createTextNode(l.slice(i+1)),document.createElement("br"))});
+$("sum").replaceChildren.apply($("sum"),el);
+var body="New booking request\n\n"+lines.join("\n");
+$("mail").href="mailto:ansconstructionlimited@gmail.com?subject="+encodeURIComponent("Booking request: "+s.join(", "))+"&body="+encodeURIComponent(body);
+$("wa").href="https://wa.me/447360648795?text="+encodeURIComponent(body);
+$("f").style.display="none";$("done").classList.add("on");
+window.ding();
+$("done").scrollIntoView({behavior:"smooth",block:"center"})});
+$("mail").addEventListener("click",window.ding);$("wa").addEventListener("click",window.ding);
+$("back").addEventListener("click",function(ev){ev.preventDefault();$("done").classList.remove("on");$("f").style.display="block"});
+})();
+</script>
+</body>
+</html>
