@@ -18,7 +18,7 @@
 <div class="ph grid-bg"><div class="wrap"><h1>Book your <span>visit</span></h1><p>Choose your work, pick a day and we will confirm the details with you.</p></div></div><section><div class="wrap bk">
 <div class="side"><span class="tag">How it works</span><h2>Three <span>steps</span></h2>
 <ol><li>Choose one service or several.</li><li>Tell us the day and time that suits you.</li><li>Send it to us. We get in touch to confirm.</li></ol>
-<a href="tel:07360648795">07360 648795</a></div>
+<a href="tel:07480841901">07480 841901</a></div>
 <div class="panel"><p class="lead" id="lead" style="margin:0 0 26px">A short chime plays when your booking is ready to send.</p>
 <form id="f" novalidate>
 <fieldset><legend>1. What do you need?</legend><div class="chips" id="svc"></div></fieldset>
@@ -68,8 +68,8 @@ if($("m").value.trim())lines.push("Notes: "+$("m").value.trim());
 var el=[];lines.forEach(function(l){var i=l.indexOf(":"),b=document.createElement("b");b.textContent=l.slice(0,i+1);el.push(b,document.createTextNode(l.slice(i+1)),document.createElement("br"))});
 $("sum").replaceChildren.apply($("sum"),el);
 var body="New booking request\n\n"+lines.join("\n");
-$("mail").href="mailto:ansconstructionlimited@gmail.com?subject="+encodeURIComponent("Booking request: "+s.join(", "))+"&body="+encodeURIComponent(body);
-$("wa").href="https://wa.me/447360648795?text="+encodeURIComponent(body);
+$("mail").href="mailto:P%26wcontactor@gmail.com?subject="+encodeURIComponent("Booking request: "+s.join(", "))+"&body="+encodeURIComponent(body);
+$("wa").href="https://wa.me/447480841901?text="+encodeURIComponent(body);
 $("f").style.display="none";$("done").classList.add("on");
 window.ding();
 $("done").scrollIntoView({behavior:"smooth",block:"center"})});
